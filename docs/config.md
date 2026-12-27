@@ -370,9 +370,10 @@ refuses too. The reason is what it wrote to standard error, or else to standard 
   Messages you send while a turn runs join that turn and are not checked on their own.
 - `pre_bash` runs before each command of the model. A refusal returns the reason to the model as the command's result.
 - `pre_reply` runs when the model replies without a command, which would end the turn. A refusal keeps the turn
-  going: the reason goes to the model as a harness note and the model is called again. It does so at most
-  `max_reply_refusals` times in one turn (an integer under `hooks`, 1 to 10, default 2); the reply after that ends
-  the turn without another check. Each refusal is written to the session's `log/harness.log` and
+  going: Freehand sends the reason to the model as a harness note and calls the model again. Each extra call
+  takes time and may cost more. Freehand allows at most `max_reply_refusals` refusals per turn (an integer under
+  `hooks`, 1 to 10, default 2); the reply after that ends the turn without another check. Keep passwords and other
+  secrets out of the hook's output: the refusal reason also goes into the session's `log/harness.log` and
   `log/journal.jsonl`.
 
 Freehand waits for a hook's own command; processes the hook starts in the background keep running after it exits.
